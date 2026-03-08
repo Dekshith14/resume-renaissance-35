@@ -6,7 +6,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const isMobile = useIsMobile();
-  const count = isMobile ? 60 : 180;
+  const count = isMobile ? 150 : 450;
 
   const particles = useMemo(() => {
     const temp = [];
@@ -18,8 +18,8 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
       else if (sizeRoll < 0.92) scale = 0.3 + Math.random() * 0.5;
       else scale = 0.7 + Math.random() * 0.8;
 
-      const spreadX = isMobile ? 14 : 24;
-      const spreadY = isMobile ? 40 : 60;
+      const spreadX = isMobile ? 18 : 30;
+      const spreadY = isMobile ? 50 : 80;
 
       const colorRoll = Math.random();
       let color: THREE.Color;
@@ -36,7 +36,7 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
         position: new THREE.Vector3(
           (Math.random() - 0.5) * spreadX,
           (Math.random() - 0.5) * spreadY,
-          -3 + Math.random() * 6
+          -5 + Math.random() * 10
         ),
         rotation: new THREE.Euler(
           Math.random() * Math.PI * 2,
@@ -118,12 +118,12 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
 function DotParticles({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
   const pointsRef = useRef<THREE.Points>(null);
   const isMobile = useIsMobile();
-  const count = isMobile ? 40 : 120;
+  const count = isMobile ? 80 : 250;
 
   const positions = useMemo(() => {
     const pos = new Float32Array(count * 3);
-    const spreadX = isMobile ? 16 : 26;
-    const spreadY = isMobile ? 40 : 60;
+    const spreadX = isMobile ? 20 : 32;
+    const spreadY = isMobile ? 50 : 80;
     for (let i = 0; i < count; i++) {
       pos[i * 3] = (Math.random() - 0.5) * spreadX;
       pos[i * 3 + 1] = (Math.random() - 0.5) * spreadY;

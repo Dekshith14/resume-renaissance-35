@@ -49,8 +49,8 @@ const timeline = [
 ];
 
 const certifications = [
-  { title: "Machine Learning Specialization", org: "Andrew Ng (DeepLearning.AI, Coursera)" },
-  { title: "Problem Solving (Intermediate)", org: "HackerRank" },
+  { title: "Machine Learning Specialization", org: "Andrew Ng (DeepLearning.AI, Coursera)", link: "https://www.coursera.org/account/accomplishments/verify/GU18MCHUHUJ6" },
+  { title: "Problem Solving (Intermediate)", org: "HackerRank", link: "https://www.hackerrank.com/certificates/c4152c7a357f" },
   { title: "Get Started with Jira Work Management", org: "Atlassian" },
   { title: "Introduction to Supply Chain Management", org: "Alison (CPD Certified)" },
 ];

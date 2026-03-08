@@ -113,7 +113,6 @@ const HeroSection = () => {
           <ArrowDown size={24} />
         </a>
       </motion.div>
-      </div>
     </section>
   );
 };

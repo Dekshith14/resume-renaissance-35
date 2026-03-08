@@ -3,6 +3,13 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Cloud, Server, Brain, Code2 } from "lucide-react";
 
+const highlights = [
+  { icon: Cloud, title: "Cloud & DevOps", desc: "AWS, Azure, GCP, Docker, Serverless", accent: "from-teal-500/20 to-teal-500/5" },
+  { icon: Server, title: "Backend & Systems", desc: "Node.js, Express, Flask, REST APIs", accent: "from-emerald-500/20 to-emerald-500/5" },
+  { icon: Brain, title: "Data & ML", desc: "Deep Learning, Computer Vision, Analytics", accent: "from-cyan-500/20 to-cyan-500/5" },
+  { icon: Code2, title: "Full Stack", desc: "React, JavaScript, Python, Go, Java", accent: "from-primary/20 to-primary/5" },
+];
+
 const AboutSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -49,18 +56,20 @@ const AboutSection = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="grid gap-4"
           >
-            {[
-              { icon: Cloud, title: "Cloud & DevOps", desc: "AWS, Azure, GCP, Docker, Serverless" },
-              { icon: Server, title: "Backend & Systems", desc: "Node.js, Express, Flask, REST APIs" },
-              { icon: Brain, title: "Data & ML", desc: "Deep Learning, Computer Vision, Analytics" },
-              { icon: Code2, title: "Full Stack", desc: "React, JavaScript, Python, Go, Java" },
-            ].map((item, i) => (
-              <div
+            {highlights.map((item, i) => (
+              <motion.div
                 key={i}
-                className="p-5 rounded-xl glass glow-border hover:glow transition-all duration-300 group"
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
+                className="group relative p-5 rounded-xl glass glow-border hover:glow transition-all duration-500 overflow-hidden"
               >
-                <div className="flex items-start gap-4">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                {/* Gradient hover bg */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${item.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl`} />
+                <div className="absolute top-0 right-0 w-14 h-14 bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                <div className="relative z-10 flex items-start gap-4">
+                  <div className="p-2.5 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary/20">
                     <item.icon size={22} />
                   </div>
                   <div>
@@ -68,7 +77,7 @@ const AboutSection = () => {
                     <p className="text-sm text-muted-foreground">{item.desc}</p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>

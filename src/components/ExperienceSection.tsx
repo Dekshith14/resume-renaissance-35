@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Briefcase, GraduationCap, Award } from "lucide-react";
+import { Briefcase, GraduationCap, Award, ExternalLink } from "lucide-react";
 
 const timeline = [
   {
@@ -8,7 +8,8 @@ const timeline = [
     title: "B.Tech, Computer Science",
     org: "PES University",
     date: "2022 – 2026",
-    description: "Pursuing Computer Science with focus on backend systems, ML, and system design.",
+    description: "Computer Science graduate with focus on backend systems, ML, system design, and cloud computing.",
+    accent: "from-primary/20 to-primary/5",
   },
   {
     type: "experience" as const,
@@ -17,28 +18,31 @@ const timeline = [
     date: "Internship",
     description:
       "Developed Python-based backend scripts, data pipelines, and a predictive aircraft engine failure analysis system. Contributed to safety-critical software.",
+    accent: "from-emerald-500/20 to-emerald-500/5",
   },
   {
     type: "education" as const,
     title: "Pre-University",
     org: "Deeksha PU College, Yelahanka",
     date: "2020 – 2022",
-    description: "Completed pre-university education.",
+    description: "Completed pre-university education with focus on science and mathematics.",
+    accent: "from-teal-500/20 to-teal-500/5",
   },
   {
     type: "education" as const,
     title: "Secondary Education",
     org: "Rashtrotthana Vidya Kendra",
     date: "– 2020",
-    description: "Completed secondary school education.",
+    description: "Completed secondary school education with strong academic foundation.",
+    accent: "from-cyan-500/20 to-cyan-500/5",
   },
 ];
 
 const certifications = [
-  "Machine Learning Specialization — Andrew Ng (DeepLearning.AI, Coursera)",
-  "Problem Solving (Intermediate) — HackerRank",
-  "Get Started with Jira Work Management — Atlassian",
-  "Introduction to Supply Chain Management — Alison (CPD Certified)",
+  { title: "Machine Learning Specialization", org: "Andrew Ng (DeepLearning.AI, Coursera)" },
+  { title: "Problem Solving (Intermediate)", org: "HackerRank" },
+  { title: "Get Started with Jira Work Management", org: "Atlassian" },
+  { title: "Introduction to Supply Chain Management", org: "Alison (CPD Certified)" },
 ];
 
 const iconMap = {
@@ -67,7 +71,7 @@ const ExperienceSection = () => {
 
         {/* Timeline */}
         <div className="relative">
-          <div className="absolute left-4 md:left-6 top-0 bottom-0 w-px bg-border" />
+          <div className="absolute left-4 md:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-primary/60 via-primary/20 to-transparent" />
 
           <div className="space-y-8">
             {timeline.map((item, i) => {
@@ -77,24 +81,33 @@ const ExperienceSection = () => {
                   key={i}
                   initial={{ opacity: 0, x: -20 }}
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  transition={{ duration: 0.5, delay: i * 0.12 }}
                   className="relative pl-12 md:pl-16"
                 >
-                  <div className="absolute left-1.5 md:left-3.5 top-1 w-5 h-5 rounded-full bg-background border-2 border-primary flex items-center justify-center">
-                    <div className="w-2 h-2 rounded-full bg-primary" />
+                  {/* Timeline dot */}
+                  <div className="absolute left-1.5 md:left-3.5 top-1 w-5 h-5 rounded-full bg-background border-2 border-primary flex items-center justify-center shadow-lg shadow-primary/20">
+                    <div className="w-2 h-2 rounded-full bg-primary animate-pulse-glow" />
                   </div>
 
-                  <div className="p-5 rounded-xl glass glow-border hover:glow transition-all duration-300">
-                    <div className="flex items-center gap-2 mb-1">
-                      <Icon size={16} className="text-primary" />
-                      <span className="font-mono text-xs text-primary uppercase tracking-wider">
-                        {item.type}
-                      </span>
+                  <div className={`group relative p-5 rounded-xl glass glow-border hover:glow transition-all duration-500 overflow-hidden`}>
+                    {/* Gradient hover bg */}
+                    <div className={`absolute inset-0 bg-gradient-to-br ${item.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl`} />
+                    <div className="absolute top-0 right-0 w-14 h-14 bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                    <div className="relative z-10">
+                      <div className="flex items-center gap-2.5 mb-2">
+                        <div className="p-1.5 rounded-md bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
+                          <Icon size={14} />
+                        </div>
+                        <span className="font-mono text-xs text-primary uppercase tracking-wider font-semibold">
+                          {item.type}
+                        </span>
+                        <span className="ml-auto text-xs text-muted-foreground font-mono">{item.date}</span>
+                      </div>
+                      <h3 className="text-lg font-bold group-hover:text-primary transition-colors duration-300">{item.title}</h3>
+                      <p className="text-sm text-primary/80 font-medium mb-2">{item.org}</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                     </div>
-                    <h3 className="text-lg font-bold">{item.title}</h3>
-                    <p className="text-sm text-primary font-medium">{item.org}</p>
-                    <p className="text-xs text-muted-foreground font-mono mt-1 mb-2">{item.date}</p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                   </div>
                 </motion.div>
               );
@@ -110,17 +123,28 @@ const ExperienceSection = () => {
           className="mt-14"
         >
           <div className="flex items-center gap-3 mb-6">
-            <Award size={22} className="text-primary" />
+            <div className="p-2 rounded-lg bg-primary/10 text-primary">
+              <Award size={20} />
+            </div>
             <h3 className="text-xl font-bold">Certifications</h3>
           </div>
-          <div className="grid sm:grid-cols-2 gap-3">
+          <div className="grid sm:grid-cols-2 gap-4">
             {certifications.map((cert, i) => (
-              <div
+              <motion.div
                 key={i}
-                className="p-4 rounded-lg glass glow-border text-sm text-muted-foreground hover:text-foreground transition-colors"
+                initial={{ opacity: 0, y: 15 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.4, delay: 0.5 + i * 0.08 }}
+                className="group relative p-4 rounded-xl glass glow-border hover:glow transition-all duration-500 overflow-hidden"
               >
-                {cert}
-              </div>
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/15 to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl" />
+                <div className="relative z-10">
+                  <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors duration-300 mb-1">
+                    {cert.title}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{cert.org}</p>
+                </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>

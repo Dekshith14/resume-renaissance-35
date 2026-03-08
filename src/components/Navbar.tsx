@@ -46,8 +46,7 @@ const Navbar = () => {
           ))}
           <a
             href="/Resume_2025.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+            download="Resume_Dekshith_M.pdf"
             className="text-sm font-semibold px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
           >
             Resume
@@ -101,8 +100,7 @@ const Navbar = () => {
               ))}
               <a
                 href="/Resume_2025.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                download="Resume_Dekshith_M.pdf"
                 className="text-sm font-semibold px-4 py-2 rounded-lg bg-primary text-primary-foreground text-center"
               >
                 Resume

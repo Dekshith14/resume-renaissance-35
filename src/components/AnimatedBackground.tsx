@@ -99,7 +99,7 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
         emissive: new THREE.Color("hsl(160, 60%, 15%)"),
         emissiveIntensity: 0.5,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.4,
         roughness: 0.3,
         metalness: 0.8,
         clearcoat: 0.4,

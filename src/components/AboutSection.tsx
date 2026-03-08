@@ -30,7 +30,7 @@ const AboutSection = () => {
             className="space-y-5"
           >
             <p className="text-muted-foreground leading-relaxed text-lg">
-              I'm a 4th-year CSE student at <span className="text-foreground font-medium">PES University, Bangalore</span> with a strong
+              I'm a Computer Science graduate from <span className="text-foreground font-medium">PES University, Bangalore (Class of 2026)</span> with a strong
               interest in Distributed Systems, Cloud Computing, ML, and Real-time Applications.
             </p>
             <p className="text-muted-foreground leading-relaxed text-lg">

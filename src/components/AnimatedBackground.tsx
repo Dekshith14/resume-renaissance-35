@@ -16,7 +16,7 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
       if (sizeRoll < 0.4) scale = 0.04 + Math.random() * 0.08;
       else if (sizeRoll < 0.75) scale = 0.12 + Math.random() * 0.2;
       else if (sizeRoll < 0.92) scale = 0.3 + Math.random() * 0.5;
-      else scale = 0.7 + Math.random() * 0.8;
+      else scale = 0.5 + Math.random() * 0.5;
 
       const spreadX = isMobile ? 18 : 30;
       const spreadY = isMobile ? 50 : 80;
@@ -36,7 +36,7 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
         position: new THREE.Vector3(
           (Math.random() - 0.5) * spreadX,
           (Math.random() - 0.5) * spreadY,
-          -5 + Math.random() * 10
+          -12 + Math.random() * 8
         ),
         rotation: new THREE.Euler(
           Math.random() * Math.PI * 2,
@@ -99,7 +99,7 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
         emissive: new THREE.Color("hsl(160, 60%, 15%)"),
         emissiveIntensity: 0.5,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.4,
         roughness: 0.3,
         metalness: 0.8,
         clearcoat: 0.4,

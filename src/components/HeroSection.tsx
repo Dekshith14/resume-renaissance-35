@@ -58,7 +58,8 @@ const HeroSection = () => {
           </a>
           <a
             href="/Resume_2025.pdf"
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-6 py-3 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10"
           >
             Download Resume

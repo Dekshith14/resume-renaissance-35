@@ -113,6 +113,14 @@ const ContactSection = () => {
             dekshith.m1404@gmail.com
           </a>
           <a
+            href="https://www.linkedin.com/in/dekshith-m-68b09719b/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2.5 rounded-lg glass glow-border hover:glow text-muted-foreground hover:text-primary transition-all duration-300"
+          >
+            <Linkedin size={20} />
+          </a>
+          <a
             href="https://github.com/Dekshith14"
             target="_blank"
             rel="noopener noreferrer"

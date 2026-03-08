@@ -38,7 +38,7 @@ const AboutSection = () => {
               while exploring System Design principles, Deep Learning for video-based identification, and Cloud Deployments (Docker → AWS ECS).
             </p>
             <p className="text-muted-foreground leading-relaxed text-lg">
-              Preparing for <span className="text-foreground font-medium">SDE Intern, Business Analytics, and Data Analytics roles (2026–2027)</span>.
+              Actively seeking <span className="text-foreground font-medium">SDE, Business Analytics, and Data Analytics roles</span>.
               I love building real-time collaborative tools and scalable cloud platforms.
             </p>
           </motion.div>

@@ -16,7 +16,7 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
       if (sizeRoll < 0.4) scale = 0.04 + Math.random() * 0.08;
       else if (sizeRoll < 0.75) scale = 0.12 + Math.random() * 0.2;
       else if (sizeRoll < 0.92) scale = 0.3 + Math.random() * 0.5;
-      else scale = 0.7 + Math.random() * 0.8;
+      else scale = 0.5 + Math.random() * 0.5;
 
       const spreadX = isMobile ? 18 : 30;
       const spreadY = isMobile ? 50 : 80;

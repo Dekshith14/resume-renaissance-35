@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, Github, Send, MessageSquare, User, AtSign } from "lucide-react";
+import { Mail, Github, Linkedin, Send, MessageSquare, User, AtSign } from "lucide-react";
 import { toast } from "sonner";
 
 const ContactSection = () => {
@@ -111,6 +111,14 @@ const ContactSection = () => {
           >
             <Mail size={18} />
             dekshith.m1404@gmail.com
+          </a>
+          <a
+            href="https://www.linkedin.com/in/dekshith-m-68b09719b/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2.5 rounded-lg glass glow-border hover:glow text-muted-foreground hover:text-primary transition-all duration-300"
+          >
+            <Linkedin size={20} />
           </a>
           <a
             href="https://github.com/Dekshith14"

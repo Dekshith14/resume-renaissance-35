@@ -218,7 +218,7 @@ const AnimatedBackground = () => {
         <Scene mouse={mouse} />
       </Canvas>
       {/* Gradient overlay for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/50 to-background/90 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/30 to-background/80 pointer-events-none" />
     </div>
   );
 };

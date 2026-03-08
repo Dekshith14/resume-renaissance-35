@@ -156,7 +156,11 @@ const ExperienceSection = () => {
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/15 to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl" />
                 <div className="relative z-10">
                   <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors duration-300 mb-1">
-                    {cert.title}
+                    {'link' in cert && cert.link ? (
+                      <a href={cert.link} target="_blank" rel="noopener noreferrer" className="hover:underline inline-flex items-center gap-1">
+                        {cert.title} <ExternalLink size={12} />
+                      </a>
+                    ) : cert.title}
                   </p>
                   <p className="text-xs text-muted-foreground">{cert.org}</p>
                 </div>

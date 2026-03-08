@@ -122,8 +122,8 @@ function DotParticles({ mouse }: { mouse: React.MutableRefObject<{ x: number; y:
 
   const positions = useMemo(() => {
     const pos = new Float32Array(count * 3);
-    const spreadX = isMobile ? 16 : 26;
-    const spreadY = isMobile ? 40 : 60;
+    const spreadX = isMobile ? 20 : 32;
+    const spreadY = isMobile ? 50 : 80;
     for (let i = 0; i < count; i++) {
       pos[i * 3] = (Math.random() - 0.5) * spreadX;
       pos[i * 3 + 1] = (Math.random() - 0.5) * spreadY;

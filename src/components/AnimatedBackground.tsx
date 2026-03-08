@@ -62,7 +62,7 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
         rotSpeed: (Math.random() - 0.5) * 0.012,
         floatOffset: Math.random() * Math.PI * 2,
         color,
-        opacity: scale > 0.5 ? 0.15 + Math.random() * 0.15 : 0.25 + Math.random() * 0.35,
+        opacity: scale > 0.5 ? 0.3 + Math.random() * 0.25 : 0.45 + Math.random() * 0.35,
       });
     }
     // Sort by z so large background blocks render first

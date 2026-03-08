@@ -4,6 +4,16 @@ import { Briefcase, GraduationCap, Award, ExternalLink } from "lucide-react";
 
 const timeline = [
   {
+    type: "experience" as const,
+    title: "Software Engineering Intern",
+    org: "Xevyte",
+    orgLink: "https://xevyte.com/",
+    date: "Jan 2025 – Jun 2025",
+    description:
+      "Working on AI, automation, cybersecurity, and digital engineering solutions at a global technology partner helping enterprises innovate and transform operations.",
+    accent: "from-blue-500/20 to-blue-500/5",
+  },
+  {
     type: "education" as const,
     title: "B.Tech, Computer Science",
     org: "PES University",

@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, Github, Send, MessageSquare, User, AtSign } from "lucide-react";
+import { Mail, Github, Linkedin, Send, MessageSquare, User, AtSign } from "lucide-react";
 import { toast } from "sonner";
 
 const ContactSection = () => {

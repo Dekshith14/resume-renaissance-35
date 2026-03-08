@@ -49,8 +49,8 @@ const timeline = [
 ];
 
 const certifications = [
-  { title: "Machine Learning Specialization", org: "Andrew Ng (DeepLearning.AI, Coursera)" },
-  { title: "Problem Solving (Intermediate)", org: "HackerRank" },
+  { title: "Machine Learning Specialization", org: "Andrew Ng (DeepLearning.AI, Coursera)", link: "https://www.coursera.org/account/accomplishments/verify/GU18MCHUHUJ6" },
+  { title: "Problem Solving (Intermediate)", org: "HackerRank", link: "https://www.hackerrank.com/certificates/c4152c7a357f" },
   { title: "Get Started with Jira Work Management", org: "Atlassian" },
   { title: "Introduction to Supply Chain Management", org: "Alison (CPD Certified)" },
 ];
@@ -156,7 +156,11 @@ const ExperienceSection = () => {
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/15 to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl" />
                 <div className="relative z-10">
                   <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors duration-300 mb-1">
-                    {cert.title}
+                    {'link' in cert && cert.link ? (
+                      <a href={cert.link} target="_blank" rel="noopener noreferrer" className="hover:underline inline-flex items-center gap-1">
+                        {cert.title} <ExternalLink size={12} />
+                      </a>
+                    ) : cert.title}
                   </p>
                   <p className="text-xs text-muted-foreground">{cert.org}</p>
                 </div>

@@ -101,7 +101,8 @@ const Navbar = () => {
               ))}
               <a
                 href="/Resume_2025.pdf"
-                download="Resume_Dekshith_M.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-sm font-semibold px-4 py-2 rounded-lg bg-primary text-primary-foreground text-center"
               >
                 Resume

@@ -100,18 +100,19 @@ const HeroSection = () => {
             <Github size={20} />
           </a>
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <a href="#about" className="text-muted-foreground hover:text-primary transition-colors animate-float">
-            <ArrowDown size={24} />
-          </a>
-        </motion.div>
       </div>
+
+      {/* Arrow down - positioned relative to section, not the inner div */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.8 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10"
+      >
+        <a href="#about" className="text-muted-foreground hover:text-primary transition-colors animate-float">
+          <ArrowDown size={24} />
+        </a>
+      </motion.div>
     </section>
   );
 };

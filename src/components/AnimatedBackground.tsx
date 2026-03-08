@@ -189,9 +189,9 @@ function DotParticles({ mouse }: { mouse: React.MutableRefObject<{ x: number; y:
 function Scene({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
   return (
     <>
-      <ambientLight intensity={0.8} />
-      <directionalLight position={[5, 5, 5]} intensity={1.5} color="hsl(160, 30%, 70%)" />
-      <directionalLight position={[-3, -2, 4]} intensity={0.6} color="hsl(180, 40%, 60%)" />
+      <ambientLight intensity={1.2} />
+      <directionalLight position={[5, 5, 5]} intensity={2.0} color="hsl(160, 30%, 80%)" />
+      <directionalLight position={[-3, -2, 4]} intensity={1.0} color="hsl(180, 40%, 70%)" />
       <pointLight position={[0, 0, 5]} intensity={0.5} color="hsl(160, 84%, 45%)" />
       <FloatingBlocks mouse={mouse} />
       <DotParticles mouse={mouse} />

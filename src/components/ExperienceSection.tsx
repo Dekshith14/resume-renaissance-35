@@ -10,7 +10,7 @@ const timeline = [
     orgLink: "https://xevyte.com/",
     date: "Jan 2025 – Jun 2025",
     description:
-      "Working on AI, automation, cybersecurity, and digital engineering solutions at a global technology partner helping enterprises innovate and transform operations.",
+      "Building scalable products including an AI-powered interviewer application. Working across full-stack development, AI/ML integration, and product engineering at a global digital engineering firm.",
     accent: "from-blue-500/20 to-blue-500/5",
   },
   {

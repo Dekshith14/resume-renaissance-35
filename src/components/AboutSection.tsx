@@ -30,7 +30,7 @@ const AboutSection = () => {
             className="space-y-5"
           >
             <p className="text-muted-foreground leading-relaxed text-lg">
-              I'm a 4th-year CSE student at <span className="text-foreground font-medium">PES University, Bangalore</span> with a strong
+              I'm a Computer Science graduate from <span className="text-foreground font-medium">PES University, Bangalore (Class of 2026)</span> with a strong
               interest in Distributed Systems, Cloud Computing, ML, and Real-time Applications.
             </p>
             <p className="text-muted-foreground leading-relaxed text-lg">
@@ -38,7 +38,7 @@ const AboutSection = () => {
               while exploring System Design principles, Deep Learning for video-based identification, and Cloud Deployments (Docker → AWS ECS).
             </p>
             <p className="text-muted-foreground leading-relaxed text-lg">
-              Preparing for <span className="text-foreground font-medium">SDE Intern, Business Analytics, and Data Analytics roles (2026–2027)</span>.
+              Actively seeking <span className="text-foreground font-medium">SDE, Business Analytics, and Data Analytics roles</span>.
               I love building real-time collaborative tools and scalable cloud platforms.
             </p>
           </motion.div>

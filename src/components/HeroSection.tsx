@@ -39,7 +39,7 @@ const HeroSection = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          4th-year CSE student at PES University, Bangalore. Passionate about
+          Computer Science graduate from PES University, Bangalore. Passionate about
           Distributed Systems, Cloud Computing, ML, and Real-time Applications.
         </motion.p>
 

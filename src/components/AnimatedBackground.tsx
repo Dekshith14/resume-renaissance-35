@@ -118,7 +118,7 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
 function DotParticles({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
   const pointsRef = useRef<THREE.Points>(null);
   const isMobile = useIsMobile();
-  const count = isMobile ? 40 : 120;
+  const count = isMobile ? 80 : 250;
 
   const positions = useMemo(() => {
     const pos = new Float32Array(count * 3);

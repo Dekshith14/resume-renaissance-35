@@ -59,15 +59,17 @@ const HeroSection = () => {
           <a
             href="/Resume_2025.pdf"
             download="Resume_Dekshith_M.pdf"
-            className="px-6 py-3 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10"
+            className="group relative px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold overflow-hidden transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30"
           >
-            Download Resume
+            <span className="relative z-10">Download Resume</span>
+            <div className="absolute inset-0 bg-gradient-to-r from-primary to-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </a>
           <a
             href="#contact"
-            className="px-6 py-3 rounded-lg border border-border text-muted-foreground font-semibold hover:border-primary hover:text-primary transition-all duration-300"
+            className="group relative px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold overflow-hidden transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30"
           >
-            Contact Me
+            <span className="relative z-10">Contact Me</span>
+            <div className="absolute inset-0 bg-gradient-to-r from-primary to-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </a>
         </motion.div>
 

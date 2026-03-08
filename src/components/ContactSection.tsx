@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, Github, Send } from "lucide-react";
+import { Mail, Github, Send, MessageSquare, User, AtSign } from "lucide-react";
 import { toast } from "sonner";
 
 const ContactSection = () => {
@@ -38,66 +38,86 @@ const ContactSection = () => {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
           onSubmit={handleSubmit}
-          className="glass glow-border rounded-2xl p-6 md:p-8 text-left space-y-5"
+          className="group/form relative glass glow-border hover:glow rounded-2xl p-6 md:p-8 text-left space-y-5 overflow-hidden transition-all duration-500"
         >
-          <div className="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label className="text-sm font-medium mb-2 block text-foreground">Name</label>
-              <input
-                type="text"
-                required
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                placeholder="Your name"
-              />
+          {/* Decorative gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover/form:opacity-100 transition-opacity duration-500 rounded-2xl" />
+          <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-[4rem] opacity-0 group-hover/form:opacity-100 transition-opacity duration-500" />
+
+          <div className="relative z-10 space-y-5">
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label className="text-sm font-medium mb-2 flex items-center gap-2 text-foreground">
+                  <User size={14} className="text-primary" />
+                  Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="w-full px-4 py-3 rounded-lg bg-secondary/80 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/30 transition-all duration-300"
+                  placeholder="Your name"
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-2 flex items-center gap-2 text-foreground">
+                  <AtSign size={14} className="text-primary" />
+                  Email
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className="w-full px-4 py-3 rounded-lg bg-secondary/80 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/30 transition-all duration-300"
+                  placeholder="your@email.com"
+                />
+              </div>
             </div>
             <div>
-              <label className="text-sm font-medium mb-2 block text-foreground">Email</label>
-              <input
-                type="email"
+              <label className="text-sm font-medium mb-2 flex items-center gap-2 text-foreground">
+                <MessageSquare size={14} className="text-primary" />
+                Message
+              </label>
+              <textarea
                 required
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                placeholder="your@email.com"
+                rows={5}
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className="w-full px-4 py-3 rounded-lg bg-secondary/80 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/30 transition-all duration-300 resize-none"
+                placeholder="What's on your mind?"
               />
             </div>
+            <button
+              type="submit"
+              className="w-full sm:w-auto px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30"
+            >
+              <Send size={18} />
+              Send Message
+            </button>
           </div>
-          <div>
-            <label className="text-sm font-medium mb-2 block text-foreground">Message</label>
-            <textarea
-              required
-              rows={5}
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
-              placeholder="What's on your mind?"
-            />
-          </div>
-          <button
-            type="submit"
-            className="w-full sm:w-auto px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
-          >
-            <Send size={18} />
-            Send Message
-          </button>
         </motion.form>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex items-center justify-center gap-6 mt-10"
+          className="flex items-center justify-center gap-5 mt-10"
         >
           <a
             href="mailto:dekshith.m1404@gmail.com"
-            className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-sm"
+            className="group flex items-center gap-2 px-4 py-2.5 rounded-lg glass glow-border hover:glow text-muted-foreground hover:text-primary transition-all duration-300 text-sm"
           >
             <Mail size={18} />
             dekshith.m1404@gmail.com
           </a>
-          <a href="https://github.com/Dekshith14" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+          <a
+            href="https://github.com/Dekshith14"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2.5 rounded-lg glass glow-border hover:glow text-muted-foreground hover:text-primary transition-all duration-300"
+          >
             <Github size={20} />
           </a>
         </motion.div>

@@ -14,6 +14,7 @@ const projects = [
       "Container-based isolation using Docker",
       "Scalable REST APIs with execution management",
     ],
+    accent: "from-primary/20 to-primary/5",
   },
   {
     title: "Person Re-Identification using Videos",
@@ -26,6 +27,7 @@ const projects = [
       "Multi-dimensional embedding matching pipeline",
       "Cross-camera view person identification",
     ],
+    accent: "from-cyan-500/20 to-cyan-500/5",
   },
   {
     title: "Realtime Collaboration Editor",
@@ -38,6 +40,7 @@ const projects = [
       "Instant real-time updates via WebSockets",
       "Containerized deployment with Docker",
     ],
+    accent: "from-emerald-500/20 to-emerald-500/5",
   },
   {
     title: "Collaborative Drawing Canvas",
@@ -50,6 +53,7 @@ const projects = [
       "WebSocket-powered live synchronization",
       "HTML5 Canvas rendering engine",
     ],
+    accent: "from-teal-500/20 to-teal-500/5",
   },
   {
     title: "Supply Chain Monitoring Dashboard",
@@ -62,6 +66,7 @@ const projects = [
       "Supplier performance analytics",
       "Demand forecasting with visualization",
     ],
+    accent: "from-green-500/20 to-green-500/5",
   },
 ];
 
@@ -90,50 +95,60 @@ const ProjectsSection = () => {
               key={project.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-              className="group p-6 md:p-8 rounded-xl glass glow-border hover:glow transition-all duration-300"
+              transition={{ duration: 0.5, delay: i * 0.12 }}
+              className="group relative p-6 md:p-8 rounded-xl glass glow-border hover:glow transition-all duration-500 overflow-hidden"
             >
-              <div className="flex items-start justify-between mb-4">
-                <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                  <Layers size={24} />
-                </div>
-                <div className="flex gap-3">
+              {/* Gradient hover bg */}
+              <div className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl`} />
+              <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-[3rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+              <div className="relative z-10">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="p-2.5 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary/20">
+                    <Layers size={24} />
+                  </div>
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300"
                   >
                     <Github size={20} />
                   </a>
                 </div>
-              </div>
 
-              <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-muted-foreground mb-4 leading-relaxed">
-                {project.description}
-              </p>
+                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors duration-300">
+                  {project.title}
+                </h3>
+                <p className="text-muted-foreground mb-4 leading-relaxed">
+                  {project.description}
+                </p>
 
-              <ul className="space-y-1.5 mb-5">
-                {project.highlights.map((h, j) => (
-                  <li key={j} className="text-sm text-muted-foreground flex items-start gap-2">
-                    <span className="text-primary mt-1.5 w-1 h-1 rounded-full bg-primary flex-shrink-0" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
+                <ul className="space-y-2 mb-5">
+                  {project.highlights.map((h, j) => (
+                    <motion.li
+                      key={j}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={isInView ? { opacity: 1, x: 0 } : {}}
+                      transition={{ duration: 0.3, delay: i * 0.12 + j * 0.05 }}
+                      className="text-sm text-muted-foreground flex items-start gap-2"
+                    >
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
+                      {h}
+                    </motion.li>
+                  ))}
+                </ul>
 
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="px-2.5 py-1 text-xs font-mono rounded-md bg-primary/10 text-primary"
-                  >
-                    {t}
-                  </span>
-                ))}
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="px-3 py-1.5 text-xs font-mono rounded-lg bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-colors duration-300"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
             </motion.div>
           ))}

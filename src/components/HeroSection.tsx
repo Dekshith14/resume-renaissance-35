@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, Github, Mail } from "lucide-react";
 
 const HeroSection = () => {
   return (
@@ -51,20 +51,21 @@ const HeroSection = () => {
         >
           <a
             href="#projects"
-            className="px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
+            className="group relative px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold overflow-hidden transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30"
           >
-            View Projects
+            <span className="relative z-10">View Projects</span>
+            <div className="absolute inset-0 bg-gradient-to-r from-primary to-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </a>
           <a
             href="/Resume_2025.pdf"
             download
-            className="px-6 py-3 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-colors"
+            className="px-6 py-3 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10"
           >
             Download Resume
           </a>
           <a
             href="#contact"
-            className="px-6 py-3 rounded-lg border border-border text-muted-foreground font-semibold hover:border-primary hover:text-primary transition-colors"
+            className="px-6 py-3 rounded-lg border border-border text-muted-foreground font-semibold hover:border-primary hover:text-primary transition-all duration-300"
           >
             Contact Me
           </a>
@@ -74,12 +75,20 @@ const HeroSection = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex items-center justify-center gap-6"
+          className="flex items-center justify-center gap-4"
         >
-          <a href="mailto:dekshith.m1404@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
+          <a
+            href="mailto:dekshith.m1404@gmail.com"
+            className="p-2.5 rounded-lg glass glow-border hover:glow text-muted-foreground hover:text-primary transition-all duration-300"
+          >
             <Mail size={20} />
           </a>
-          <a href="https://github.com/Dekshith14" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+          <a
+            href="https://github.com/Dekshith14"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2.5 rounded-lg glass glow-border hover:glow text-muted-foreground hover:text-primary transition-all duration-300"
+          >
             <Github size={20} />
           </a>
         </motion.div>

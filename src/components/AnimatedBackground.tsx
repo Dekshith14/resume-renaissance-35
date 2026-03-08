@@ -111,14 +111,14 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
   const material = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color("hsl(160, 40%, 18%)"),
-        emissive: new THREE.Color("hsl(160, 60%, 10%)"),
-        emissiveIntensity: 0.3,
+        color: new THREE.Color("hsl(160, 30%, 35%)"),
+        emissive: new THREE.Color("hsl(160, 60%, 15%)"),
+        emissiveIntensity: 0.5,
         transparent: true,
-        opacity: 0.4,
-        roughness: 0.4,
-        metalness: 0.7,
-        clearcoat: 0.3,
+        opacity: 0.6,
+        roughness: 0.3,
+        metalness: 0.8,
+        clearcoat: 0.4,
         side: THREE.DoubleSide,
       }),
     []

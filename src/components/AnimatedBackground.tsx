@@ -6,7 +6,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const isMobile = useIsMobile();
-  const count = isMobile ? 60 : 180;
+  const count = isMobile ? 150 : 450;
 
   const particles = useMemo(() => {
     const temp = [];

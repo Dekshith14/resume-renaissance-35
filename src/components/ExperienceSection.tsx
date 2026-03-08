@@ -4,6 +4,16 @@ import { Briefcase, GraduationCap, Award, ExternalLink } from "lucide-react";
 
 const timeline = [
   {
+    type: "experience" as const,
+    title: "Software Engineering Intern",
+    org: "Xevyte",
+    orgLink: "https://xevyte.com/",
+    date: "Jan 2025 – Jun 2025",
+    description:
+      "Working on AI, automation, cybersecurity, and digital engineering solutions at a global technology partner helping enterprises innovate and transform operations.",
+    accent: "from-blue-500/20 to-blue-500/5",
+  },
+  {
     type: "education" as const,
     title: "B.Tech, Computer Science",
     org: "PES University",
@@ -105,7 +115,13 @@ const ExperienceSection = () => {
                         <span className="ml-auto text-xs text-muted-foreground font-mono">{item.date}</span>
                       </div>
                       <h3 className="text-lg font-bold group-hover:text-primary transition-colors duration-300">{item.title}</h3>
-                      <p className="text-sm text-primary/80 font-medium mb-2">{item.org}</p>
+                      <p className="text-sm text-primary/80 font-medium mb-2">
+                        {'orgLink' in item && item.orgLink ? (
+                          <a href={item.orgLink} target="_blank" rel="noopener noreferrer" className="hover:underline inline-flex items-center gap-1">
+                            {item.org} <ExternalLink size={12} />
+                          </a>
+                        ) : item.org}
+                      </p>
                       <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                     </div>
                   </div>

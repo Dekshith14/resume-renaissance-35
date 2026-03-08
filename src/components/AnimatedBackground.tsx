@@ -36,7 +36,7 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
         position: new THREE.Vector3(
           (Math.random() - 0.5) * spreadX,
           (Math.random() - 0.5) * spreadY,
-          -5 + Math.random() * 10
+          -12 + Math.random() * 8
         ),
         rotation: new THREE.Euler(
           Math.random() * Math.PI * 2,

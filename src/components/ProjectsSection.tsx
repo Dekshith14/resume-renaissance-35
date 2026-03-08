@@ -6,34 +6,61 @@ const projects = [
   {
     title: "Serverless Function Execution Platform",
     description:
-      "A production-style backend platform for deploying and executing user-defined functions with container-based isolation and real-time monitoring.",
-    tech: ["Python", "FastAPI", "Docker", "Firecracker", "REST API"],
+      "A cloud-based serverless function execution platform that enables users to deploy, manage, and execute functions on demand without provisioning or managing underlying infrastructure.",
+    tech: ["Python", "Docker", "REST API", "Cloud"],
+    github: "https://github.com/Dekshith14/-Serverless-Function-Execution-Platform",
     highlights: [
-      "Scalable REST APIs with execution timeout enforcement",
-      "Container-based isolation using Docker & lightweight VMs",
-      "Real-time execution metrics and monitoring dashboards",
+      "On-demand function deployment without infrastructure management",
+      "Container-based isolation using Docker",
+      "Scalable REST APIs with execution management",
     ],
   },
   {
-    title: "Person Re-Identification System",
+    title: "Person Re-Identification using Videos",
     description:
-      "A video-based person re-identification system using appearance and semantic features for identifying individuals across camera views.",
-    tech: ["Python", "PyTorch", "Computer Vision", "Deep Learning"],
+      "Modern Re-ID capstone project using semantic features & multi-dimensional embeddings for identifying people across camera views with gait, appearance, and body ratio analysis.",
+    tech: ["Python", "OpenCV", "Deep Learning", "CNN", "Jupyter"],
+    github: "https://github.com/Dekshith14/Person_RE-ID",
     highlights: [
-      "Feature extraction and matching pipelines",
-      "Cross-camera view identification",
-      "Evaluated on real-world video data",
+      "Gait + Appearance + Body Ratios feature extraction",
+      "Multi-dimensional embedding matching pipeline",
+      "Cross-camera view person identification",
     ],
   },
   {
-    title: "Aircraft Engine Failure Prediction",
+    title: "Realtime Collaboration Editor",
     description:
-      "A predictive analysis system built during HAL internship for forecasting aircraft engine failures using ML models.",
-    tech: ["Python", "Scikit-learn", "XGBoost", "Pandas"],
+      "A responsive real-time code editor where users can write, edit, and view code instantly. Built with Node.js, Socket.io, and deployable via Docker.",
+    tech: ["Node.js", "JavaScript", "Socket.io", "Docker"],
+    github: "https://github.com/Dekshith14/Realtime_collab_editor",
     highlights: [
-      "Random Forest & Logistic Regression models",
-      "Automated large-scale pricing data collection",
-      "Safety-critical software contributions",
+      "Collaborative editing with live cursors",
+      "Instant real-time updates via WebSockets",
+      "Containerized deployment with Docker",
+    ],
+  },
+  {
+    title: "Collaborative Drawing Canvas",
+    description:
+      "A live drawing canvas where multiple users draw together in real time using HTML5 Canvas and WebSockets.",
+    tech: ["JavaScript", "Socket.io", "HTML5 Canvas", "Node.js"],
+    github: "https://github.com/Dekshith14/collaborative_canvas",
+    highlights: [
+      "Multi-user real-time drawing",
+      "WebSocket-powered live synchronization",
+      "HTML5 Canvas rendering engine",
+    ],
+  },
+  {
+    title: "Supply Chain Monitoring Dashboard",
+    description:
+      "A Streamlit + Python dashboard for centralized supply chain monitoring including inventory, order tracking, supplier performance, and demand forecasting.",
+    tech: ["Python", "Streamlit", "Pandas", "Data Visualization"],
+    github: "https://github.com/Dekshith14/Centralized_Supply_Chain_Dashboard",
+    highlights: [
+      "Inventory monitoring & order/shipment tracking",
+      "Supplier performance analytics",
+      "Demand forecasting with visualization",
     ],
   },
 ];
@@ -71,11 +98,13 @@ const ProjectsSection = () => {
                   <Layers size={24} />
                 </div>
                 <div className="flex gap-3">
-                  <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
                     <Github size={20} />
-                  </a>
-                  <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                    <ExternalLink size={20} />
                   </a>
                 </div>
               </div>

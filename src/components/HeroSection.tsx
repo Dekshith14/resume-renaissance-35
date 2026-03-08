@@ -30,7 +30,7 @@ const HeroSection = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-2xl md:text-4xl font-semibold text-muted-foreground mb-6"
         >
-          Software Engineer & Backend Developer
+          Software Developer | Cloud | ML | Full Stack
         </motion.h2>
 
         <motion.p
@@ -39,8 +39,8 @@ const HeroSection = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          Building scalable APIs, serverless platforms, and data-driven systems.
-          Passionate about system design and reliable software.
+          4th-year CSE student at PES University, Bangalore. Passionate about
+          Distributed Systems, Cloud Computing, ML, and Real-time Applications.
         </motion.p>
 
         <motion.div
@@ -79,10 +79,7 @@ const HeroSection = () => {
           <a href="mailto:dekshith.m1404@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
             <Mail size={20} />
           </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-            <Linkedin size={20} />
-          </a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+          <a href="https://github.com/Dekshith14" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
             <Github size={20} />
           </a>
         </motion.div>

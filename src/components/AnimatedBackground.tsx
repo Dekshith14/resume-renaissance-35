@@ -29,21 +29,21 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
       const spreadX = isMobile ? 12 : 22;
       const spreadY = isMobile ? 10 : 14;
 
-      // Color variation: mix of dark, medium, and light blocks
+      // Color variation: prominent blocks visible against dark bg
       const colorRoll = Math.random();
       let color: THREE.Color;
-      if (colorRoll < 0.25) {
-        // Dark emerald blocks
-        color = new THREE.Color().setHSL(160 / 360, 0.5, 0.08 + Math.random() * 0.06);
-      } else if (colorRoll < 0.5) {
-        // Medium gray-green blocks
-        color = new THREE.Color().setHSL(170 / 360, 0.15, 0.15 + Math.random() * 0.1);
-      } else if (colorRoll < 0.75) {
-        // Light translucent blocks
-        color = new THREE.Color().setHSL(160 / 360, 0.3, 0.25 + Math.random() * 0.15);
+      if (colorRoll < 0.3) {
+        // Bright emerald blocks
+        color = new THREE.Color().setHSL(160 / 360, 0.7, 0.35 + Math.random() * 0.15);
+      } else if (colorRoll < 0.55) {
+        // Medium gray-teal blocks
+        color = new THREE.Color().setHSL(170 / 360, 0.2, 0.3 + Math.random() * 0.15);
+      } else if (colorRoll < 0.8) {
+        // Light silvery blocks
+        color = new THREE.Color().setHSL(160 / 360, 0.1, 0.4 + Math.random() * 0.2);
       } else {
-        // Accent emerald blocks
-        color = new THREE.Color().setHSL(160 / 360, 0.84, 0.2 + Math.random() * 0.15);
+        // Glowing emerald accent
+        color = new THREE.Color().setHSL(160 / 360, 0.84, 0.4 + Math.random() * 0.15);
       }
 
       temp.push({

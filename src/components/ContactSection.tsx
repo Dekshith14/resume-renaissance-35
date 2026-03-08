@@ -105,10 +105,11 @@ const ContactSection = () => {
             </div>
             <button
               type="submit"
-              className="w-full sm:w-auto px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30"
+              disabled={sending}
+              className="w-full sm:w-auto px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 disabled:opacity-50"
             >
-              <Send size={18} />
-              Send Message
+              {sending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
+              {sending ? "Sending..." : "Send Message"}
             </button>
           </div>
         </motion.form>

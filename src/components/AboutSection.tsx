@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Server, Brain } from "lucide-react";
+import { Cloud, Server, Brain, Code2 } from "lucide-react";
 
 const AboutSection = () => {
   const ref = useRef(null);
@@ -30,17 +30,16 @@ const AboutSection = () => {
             className="space-y-5"
           >
             <p className="text-muted-foreground leading-relaxed text-lg">
-              I'm a Computer Science undergraduate at <span className="text-foreground font-medium">PES University</span> with a strong
-              foundation in backend development, system design, and data-driven applications.
+              I'm a 4th-year CSE student at <span className="text-foreground font-medium">PES University, Bangalore</span> with a strong
+              interest in Distributed Systems, Cloud Computing, ML, and Real-time Applications.
             </p>
             <p className="text-muted-foreground leading-relaxed text-lg">
-              I have experience building scalable APIs, serverless platforms, and real-time systems.
-              My internship at <span className="text-foreground font-medium">Hindustan Aeronautics Limited (HAL)</span> gave me hands-on
-              experience applying machine learning and analytics to real-world, safety-critical problems.
+              Currently working on <span className="text-foreground font-medium">Person Re-Identification using Videos</span> as my major project,
+              while exploring System Design principles, Deep Learning for video-based identification, and Cloud Deployments (Docker → AWS ECS).
             </p>
             <p className="text-muted-foreground leading-relaxed text-lg">
-              I'm passionate about writing clean, reliable code and designing systems that scale. 
-              When I'm not coding, you'll find me exploring new technologies and contributing to open-source projects.
+              Preparing for <span className="text-foreground font-medium">SDE Intern, Business Analytics, and Data Analytics roles (2026–2027)</span>.
+              I love building real-time collaborative tools and scalable cloud platforms.
             </p>
           </motion.div>
 
@@ -51,9 +50,10 @@ const AboutSection = () => {
             className="grid gap-4"
           >
             {[
-              { icon: Server, title: "Backend & Systems", desc: "REST APIs, Docker, scalable architecture" },
-              { icon: Brain, title: "Data & ML", desc: "Predictive models, data pipelines, analytics" },
-              { icon: Code2, title: "Core Engineering", desc: "DSA, OOP, API & UI/UX Design" },
+              { icon: Cloud, title: "Cloud & DevOps", desc: "AWS, Azure, GCP, Docker, Serverless" },
+              { icon: Server, title: "Backend & Systems", desc: "Node.js, Express, Flask, REST APIs" },
+              { icon: Brain, title: "Data & ML", desc: "Deep Learning, Computer Vision, Analytics" },
+              { icon: Code2, title: "Full Stack", desc: "React, JavaScript, Python, Go, Java" },
             ].map((item, i) => (
               <div
                 key={i}

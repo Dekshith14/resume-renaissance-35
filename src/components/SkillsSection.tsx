@@ -3,24 +3,28 @@ import { useRef } from "react";
 
 const skillCategories = [
   {
-    title: "Programming",
-    skills: ["Python", "C", "Rust"],
+    title: "Languages",
+    skills: ["Python", "Java", "JavaScript", "C", "C++", "Go"],
   },
   {
-    title: "Backend & Systems",
-    skills: ["REST APIs", "SQL", "Docker", "FastAPI"],
+    title: "Frameworks & Libraries",
+    skills: ["Node.js", "React", "Express", "Flask"],
   },
   {
-    title: "Frameworks & Tools",
-    skills: ["Git", "Jira", "Jupyter Notebook", "Figma"],
+    title: "Cloud & DevOps",
+    skills: ["AWS", "Azure", "GCP", "Docker"],
   },
   {
-    title: "Data & ML",
-    skills: ["Pandas", "NumPy", "Scikit-learn", "TensorFlow", "PyTorch", "XGBoost"],
+    title: "Databases",
+    skills: ["MySQL", "PostgreSQL", "MongoDB"],
+  },
+  {
+    title: "Tools & Platforms",
+    skills: ["Git", "GitHub", "Linux", "VS Code", "Postman"],
   },
   {
     title: "Core Concepts",
-    skills: ["Data Structures & Algorithms", "Object-Oriented Design", "API Design", "UI/UX Design"],
+    skills: ["Distributed Systems", "System Design", "Data Structures & Algorithms", "API Design"],
   },
 ];
 

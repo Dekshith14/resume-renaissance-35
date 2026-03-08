@@ -1,50 +1,36 @@
-import { useRef, useMemo, useCallback } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useRef, useMemo, useCallback, useEffect, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-// Large variety of block sizes like in the reference
 function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const isMobile = useIsMobile();
-  const count = isMobile ? 80 : 220;
-  const { viewport } = useThree();
+  const count = isMobile ? 60 : 180;
 
   const particles = useMemo(() => {
     const temp = [];
     for (let i = 0; i < count; i++) {
-      // Create a wide distribution: many small, some medium, few large
       const sizeRoll = Math.random();
       let scale: number;
-      if (sizeRoll < 0.4) {
-        scale = 0.04 + Math.random() * 0.08; // tiny
-      } else if (sizeRoll < 0.75) {
-        scale = 0.12 + Math.random() * 0.2; // small-medium
-      } else if (sizeRoll < 0.92) {
-        scale = 0.3 + Math.random() * 0.5; // medium-large
-      } else {
-        scale = 0.7 + Math.random() * 0.8; // very large (few)
-      }
+      if (sizeRoll < 0.4) scale = 0.04 + Math.random() * 0.08;
+      else if (sizeRoll < 0.75) scale = 0.12 + Math.random() * 0.2;
+      else if (sizeRoll < 0.92) scale = 0.3 + Math.random() * 0.5;
+      else scale = 0.7 + Math.random() * 0.8;
 
-      const spreadX = isMobile ? 12 : 22;
-      const spreadY = isMobile ? 10 : 14;
+      const spreadX = isMobile ? 14 : 24;
+      const spreadY = isMobile ? 40 : 60;
 
-      // Color variation: prominent blocks visible against dark bg
       const colorRoll = Math.random();
       let color: THREE.Color;
-      if (colorRoll < 0.3) {
-        // Bright emerald blocks
+      if (colorRoll < 0.3)
         color = new THREE.Color().setHSL(160 / 360, 0.7, 0.35 + Math.random() * 0.15);
-      } else if (colorRoll < 0.55) {
-        // Medium gray-teal blocks
+      else if (colorRoll < 0.55)
         color = new THREE.Color().setHSL(170 / 360, 0.2, 0.3 + Math.random() * 0.15);
-      } else if (colorRoll < 0.8) {
-        // Light silvery blocks
+      else if (colorRoll < 0.8)
         color = new THREE.Color().setHSL(160 / 360, 0.1, 0.4 + Math.random() * 0.2);
-      } else {
-        // Glowing emerald accent
+      else
         color = new THREE.Color().setHSL(160 / 360, 0.84, 0.4 + Math.random() * 0.15);
-      }
 
       temp.push({
         position: new THREE.Vector3(
@@ -62,10 +48,8 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
         rotSpeed: (Math.random() - 0.5) * 0.012,
         floatOffset: Math.random() * Math.PI * 2,
         color,
-        opacity: scale > 0.5 ? 0.3 + Math.random() * 0.25 : 0.45 + Math.random() * 0.35,
       });
     }
-    // Sort by z so large background blocks render first
     temp.sort((a, b) => a.position.z - b.position.z);
     return temp;
   }, [count, isMobile]);
@@ -88,13 +72,13 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
     const my = mouse.current.y;
 
     particles.forEach((p, i) => {
-      const parallaxFactor = (p.position.z + 3) / 6; // 0 to 1 based on depth
+      const parallaxFactor = (p.position.z + 3) / 6;
       const floatY = Math.sin(time * p.speed + p.floatOffset) * (0.2 + p.scale * 0.3);
       const floatX = Math.cos(time * p.speed * 0.7 + p.floatOffset) * (0.1 + p.scale * 0.15);
 
       dummy.position.set(
-        p.position.x + floatX + mx * parallaxFactor * 0.8,
-        p.position.y + floatY + my * parallaxFactor * 0.8,
+        p.position.x + floatX + mx * parallaxFactor * 0.6,
+        p.position.y + floatY + my * parallaxFactor * 0.6,
         p.position.z
       );
       dummy.rotation.x = p.rotation.x + time * p.rotSpeed;
@@ -115,7 +99,7 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
         emissive: new THREE.Color("hsl(160, 60%, 15%)"),
         emissiveIntensity: 0.5,
         transparent: true,
-        opacity: 0.6,
+        opacity: 0.55,
         roughness: 0.3,
         metalness: 0.8,
         clearcoat: 0.4,
@@ -131,18 +115,18 @@ function FloatingBlocks({ mouse }: { mouse: React.MutableRefObject<{ x: number; 
   );
 }
 
-// Small dot particles scattered between blocks
 function DotParticles({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
   const pointsRef = useRef<THREE.Points>(null);
   const isMobile = useIsMobile();
-  const count = isMobile ? 50 : 150;
+  const count = isMobile ? 40 : 120;
 
   const positions = useMemo(() => {
     const pos = new Float32Array(count * 3);
-    const spread = isMobile ? 14 : 24;
+    const spreadX = isMobile ? 16 : 26;
+    const spreadY = isMobile ? 40 : 60;
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * spread;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * spread;
+      pos[i * 3] = (Math.random() - 0.5) * spreadX;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * spreadY;
       pos[i * 3 + 2] = (Math.random() - 0.5) * 6;
     }
     return pos;
@@ -158,8 +142,8 @@ function DotParticles({ mouse }: { mouse: React.MutableRefObject<{ x: number; y:
 
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
-      arr[i3] = positions[i3] + Math.sin(time * 0.2 + i * 0.5) * 0.15 + mouse.current.x * 0.1;
-      arr[i3 + 1] = positions[i3 + 1] + Math.cos(time * 0.15 + i * 0.3) * 0.15 + mouse.current.y * 0.1;
+      arr[i3] = positions[i3] + Math.sin(time * 0.2 + i * 0.5) * 0.15 + mouse.current.x * 0.08;
+      arr[i3 + 1] = positions[i3 + 1] + Math.cos(time * 0.15 + i * 0.3) * 0.15 + mouse.current.y * 0.08;
     }
     posAttr.needsUpdate = true;
   });
@@ -186,41 +170,67 @@ function DotParticles({ mouse }: { mouse: React.MutableRefObject<{ x: number; y:
   );
 }
 
-function Scene({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
+/** Syncs the Three.js camera Y position with the page scroll */
+function ScrollTracker({ scrollY }: { scrollY: React.MutableRefObject<number> }) {
+  useFrame(({ camera }) => {
+    // Map scroll pixels to 3D world units — adjust divisor to control parallax speed
+    camera.position.y = -(scrollY.current / window.innerHeight) * 8;
+  });
+  return null;
+}
+
+function Scene({
+  mouse,
+  scrollY,
+}: {
+  mouse: React.MutableRefObject<{ x: number; y: number }>;
+  scrollY: React.MutableRefObject<number>;
+}) {
   return (
     <>
       <ambientLight intensity={1.2} />
       <directionalLight position={[5, 5, 5]} intensity={2.0} color="hsl(160, 30%, 80%)" />
       <directionalLight position={[-3, -2, 4]} intensity={1.0} color="hsl(180, 40%, 70%)" />
       <pointLight position={[0, 0, 5]} intensity={0.5} color="hsl(160, 84%, 45%)" />
+      <ScrollTracker scrollY={scrollY} />
       <FloatingBlocks mouse={mouse} />
       <DotParticles mouse={mouse} />
     </>
   );
 }
 
-const AnimatedBackground = () => {
+const GlobalAnimatedBackground = () => {
   const mouse = useRef({ x: 0, y: 0 });
+  const scrollY = useRef(0);
 
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    mouse.current.x = (e.clientX / window.innerWidth) * 2 - 1;
-    mouse.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  useEffect(() => {
+    const onScroll = () => {
+      scrollY.current = window.scrollY;
+    };
+    const onMouseMove = (e: MouseEvent) => {
+      mouse.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("mousemove", onMouseMove);
+    };
   }, []);
 
   return (
-    <div className="absolute inset-0 z-0" onMouseMove={handleMouseMove}>
+    <div className="fixed inset-0 z-0 pointer-events-none">
       <Canvas
         dpr={[1, 1.5]}
         camera={{ position: [0, 0, 8], fov: 60 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-        style={{ background: "transparent" }}
+        style={{ background: "transparent", pointerEvents: "none" }}
       >
-        <Scene mouse={mouse} />
+        <Scene mouse={mouse} scrollY={scrollY} />
       </Canvas>
-      {/* Gradient overlay for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/30 to-background/80 pointer-events-none" />
     </div>
   );
 };
 
-export default AnimatedBackground;
+export default GlobalAnimatedBackground;
